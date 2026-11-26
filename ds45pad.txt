@@ -1,0 +1,93 @@
+# DS45PAD - configuration
+# Console path: /dev_hdd0/plugins/ds45pad/ds45pad.txt
+#
+# KEY = VALUE, one per line. '#' starts a comment.
+# Keep this file short: the original parser has a limited read buffer.
+# Most settings below belong to the original DS45Pad VSH component.
+# The compatibility game plugin uses ENABLE and SPOOF_PAD_INFO;
+# it does not provide the VSH features, calibration or PS-button mapping.
+
+# --- connection -------------------------------------------------------------
+# BT = use the controller already exposed by the firmware (recommended).
+# USB = original custom USB driver; upstream reports no DualSense support
+# on its tested firmware. AUTO = try USB, then fall back to passthrough.
+MODE = BT
+
+# Passthrough source port. -1 = detect automatically.
+BT_SOURCE_PORT = -1
+
+# Maximum number of virtual controllers (original VSH component).
+MAX_PADS = 1
+
+# Polling interval in milliseconds.
+POLL_MS = 10
+
+# --- analog sticks (original component) --------------------------------------
+# Response curve: 80 = DS3-style; 100 = raw, without correction.
+# Upstream describes 71 as allowing diagonals to reach the full corners.
+STICK_SATURATION = 80
+
+# Central dead zone, as a percentage of travel.
+STICK_DEADZONE = 4
+
+# AUTO = learn each axis range; OFF = use fixed values.
+STICK_CALIBRATION = AUTO
+
+# --- virtual-controller compatibility (original component) --------------------
+# These settings do not change the compatibility game plugin's fixed 0x7 mask.
+CAPABILITY_MASK = 0xFFFF
+CAPABILITY_SHIFT = 1
+
+# Virtual controller type: 5 = LDD (default); 0 = STANDARD.
+LDD_DEV_TYPE = 5
+
+# Expose virtual controllers to games. Leave at 0.
+# Upstream reports application-loading hangs when this VSH option is enabled.
+# The compatibility game plugin does not need virtual-controller injection.
+INSERT_INTO_GAME = 0
+
+# --- compatibility game plugin ----------------------------------------------
+# Adjust cellPadPeriphGetInfo identity/capabilities inside the game process.
+# 1 = enable spoofing; 0 = disable spoofing.
+SPOOF_PAD_INFO = 1
+
+# --- PS button (original VSH component only) ---------------------------------
+# Generic-driver PS-button report location. -1 = not reported.
+BT_PS_CODE = -1
+BT_PS_MASK = 0
+
+# Original fallback combo setting: NONE | SELECT_START | L3_R3.
+# This setting does not enable in-game XMB access in the compatibility plugin.
+BT_PS_COMBO = SELECT_START
+
+# --- additional original-component settings ---------------------------------
+RUMBLE = 0
+SIXAXIS = 0
+ACCEL_SCALE = 100
+GYRO_SCALE = 100
+INVERT_X = 0
+INVERT_Y = 0
+INVERT_Z = 0
+INVERT_G = 0
+SWAP_XY = 0
+TOUCHPAD_MODE = OFF
+MAP_TOUCHPAD = NONE
+MAP_TOUCH_LEFT = NONE
+MAP_TOUCH_RIGHT = NONE
+MAP_MUTE = NONE
+MAP_FN_L = NONE
+MAP_FN_R = NONE
+MAP_PADDLE_L = L1
+MAP_PADDLE_R = R1
+PRESSURE = DIGITAL
+PRESSURE_RAMP_MS = 200
+
+# --- lights (original component) --------------------------------------------
+LIGHTBAR = 1
+DIM_LIGHTBAR = 1
+
+# --- service settings -------------------------------------------------------
+# ENABLE = 0 loads the plugin without activating its functionality.
+ENABLE = 1
+DIAG = 0
+NOTIFY = 0
