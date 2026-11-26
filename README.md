@@ -1,4 +1,4 @@
-# PS3 DS45 Compatibility
+# PS3 DS45 Compatibility Plugin
 
 A controller compatibility plugin for using DualShock 4 (DS4) and
 DualSense controllers alongside original PS3 controllers in games.
@@ -156,9 +156,6 @@ a side or adding another player.
 
 If the game still rejects a controller, disconnect and reconnect
 it while the game and plugin remain running, then try again.
-
-**NBA 2K11:** Reconnecting the DS4 and DualSense after loading
-the plugin was required in the successful test.
 
 ### Each time you play
 
